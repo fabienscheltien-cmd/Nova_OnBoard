@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797064649357,
+      "tag": "0000_nova_guide_storage_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797064786644,
+      "tag": "0001_share_guides_with_authenticated_hostesses",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+ALTER POLICY "Read own Nova guides" ON storage.objects USING (bucket_id = 'nova-guides');

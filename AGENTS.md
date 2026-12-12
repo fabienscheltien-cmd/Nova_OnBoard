@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Nova Onboard architecture
+- Keep the shared navigation and session-only reading progress in the root shell so page changes preserve the active learning session.
+- Store onboarding content and search in the browser-safe onboarding module so lesson cards and tests share the same rules.
+- Store guides in the private Cloud bucket, with authenticated shared reads and owner-scoped writes/deletes, to protect team documents.
+- Prepare downloaded guide blobs before presenting download actions so mobile browsers retain click activation.
