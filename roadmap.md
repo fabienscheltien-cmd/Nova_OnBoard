@@ -5,3 +5,4 @@
 - [x] Vérifier les interactions, les tests et les affichages mobile et bureau.
 - [x] Partager les guides importés avec les hôtesses connectées.
 - [ ] Ajouter Nova Onboard dans Nova Store — nécessite la publication de Nova Onboard puis une modification dans le projet Nova Store.
+- [ ] Restreindre la lecture des guides aux hôtesses autorisées — attend la confirmation du mode d’autorisation pour conserver le partage demandé.
