@@ -14,13 +14,136 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      learners: {
+        Row: {
+          completed: string[]
+          id: string
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed?: string[]
+          id?: string
+          name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: string[]
+          id?: string
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      onboard_contents: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          kind: string
+          position: number
+          published: boolean
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          kind: string
+          position?: number
+          published?: boolean
+          title: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          position?: number
+          published?: boolean
+          title?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          email: string
+          site_id: string | null
+          site_name: string | null
+          store_user_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+          site_id?: string | null
+          site_name?: string | null
+          store_user_id: string
+          user_id: string
+        }
+        Update: {
+          email?: string
+          site_id?: string | null
+          site_name?: string | null
+          store_user_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      store_login_attempts: {
+        Row: {
+          blocked_until: string | null
+          email_hash: string
+          failures: number
+          window_started: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_until?: string | null
+          email_hash: string
+          failures?: number
+          window_started?: string
+        }
+        Update: {
+          blocked_until?: string | null
+          email_hash?: string
+          failures?: number
+          window_started?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          role: string
+          user_id: string
+        }
+        Update: {
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      finish_store_attempt: {
+        Args: { _hash: string; _success: boolean }
+        Returns: boolean
+      }
+      has_role: { Args: { _role: string; _user_id: string }; Returns: boolean }
+      reserve_store_attempt: { Args: { _hash: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

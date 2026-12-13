@@ -10,13 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ChecklistRouteImport } from './routes/checklist'
 import { Route as ParcoursRouteImport } from './routes/parcours'
 import { Route as RessourcesRouteImport } from './routes/ressources'
+import { Route as AuthenticatedApprenantsRouteImport } from './routes/_authenticated/apprenants'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChecklistRoute = ChecklistRouteImport.update({
@@ -34,36 +40,53 @@ const RessourcesRoute = RessourcesRouteImport.update({
   path: '/ressources',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedApprenantsRoute = AuthenticatedApprenantsRouteImport.update({
+  id: '/apprenants',
+  path: '/apprenants',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/checklist': typeof ChecklistRoute
   '/parcours': typeof ParcoursRoute
   '/ressources': typeof RessourcesRoute
+  '/apprenants': typeof AuthenticatedApprenantsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/checklist': typeof ChecklistRoute
   '/parcours': typeof ParcoursRoute
   '/ressources': typeof RessourcesRoute
+  '/apprenants': typeof AuthenticatedApprenantsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/checklist': typeof ChecklistRoute
   '/parcours': typeof ParcoursRoute
   '/ressources': typeof RessourcesRoute
+  '/_authenticated/apprenants': typeof AuthenticatedApprenantsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/checklist' | '/parcours' | '/ressources'
+  fullPaths: '/' | '/checklist' | '/parcours' | '/ressources' | '/apprenants'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/checklist' | '/parcours' | '/ressources'
-  id: '__root__' | '/' | '/checklist' | '/parcours' | '/ressources'
+  to: '/' | '/checklist' | '/parcours' | '/ressources' | '/apprenants'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/checklist'
+    | '/parcours'
+    | '/ressources'
+    | '/_authenticated/apprenants'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ChecklistRoute: typeof ChecklistRoute
   ParcoursRoute: typeof ParcoursRoute
   RessourcesRoute: typeof RessourcesRoute
@@ -76,6 +99,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checklist': {
@@ -99,11 +129,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RessourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/apprenants': {
+      id: '/_authenticated/apprenants'
+      path: '/apprenants'
+      fullPath: '/apprenants'
+      preLoaderRoute: typeof AuthenticatedApprenantsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedApprenantsRoute: typeof AuthenticatedApprenantsRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedApprenantsRoute: AuthenticatedApprenantsRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ChecklistRoute: ChecklistRoute,
   ParcoursRoute: ParcoursRoute,
   RessourcesRoute: RessourcesRoute,
