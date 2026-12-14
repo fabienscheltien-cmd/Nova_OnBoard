@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { BookOpen, Search, Route as RouteIcon } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { searchTopics } from '@/lib/onboarding';
+import { searchTopics, topics } from '@/lib/onboarding';
 import { TopicCard } from '@/components/nova/topic-card';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -13,7 +13,7 @@ const kindLabels: Record<string, string> = { chapitre: 'Chapitre', module: 'Modu
 export const Route = createFileRoute('/_authenticated/parcours')({
   head: () => ({ meta: [
     { title: 'Mon parcours · Nova Onboard' },
-    { name: 'description', content: '12 thèmes pour maîtriser l’accueil, le téléphone, la tenue, les outils et les réflexes professionnels.' },
+    { name: 'description', content: `${topics.length} thèmes pour maîtriser l’accueil, le téléphone, la tenue, les outils et les réflexes professionnels.` },
     { property: 'og:title', content: 'Mon parcours · Nova Onboard' },
     { property: 'og:description', content: 'Les soft skills et hard skills indispensables aux hôtesses d’accueil.' },
     { property: 'og:type', content: 'website' },

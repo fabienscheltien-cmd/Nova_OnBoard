@@ -5,6 +5,7 @@ import { useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import logo from '@/assets/nova-onboard-logo.png.asset.json';
+import { topics } from '@/lib/onboarding';
 import { useProgress } from './progress-context';
 import { useNovaAuth } from './auth-context';
 
@@ -93,7 +94,7 @@ export function NovaShell({ children }: { children: ReactNode }) {
         {children}
         <footer className="app-footer">
           <span>© {new Date().getFullYear()} Nova · L’excellence commence par l’accueil.</span>
-          <span>{completed.length} / 12 thèmes lus</span>
+          <span>{completed.length} / {topics.length} thèmes lus</span>
         </footer>
       </div>
     </div>

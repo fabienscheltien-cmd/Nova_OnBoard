@@ -7,6 +7,7 @@ describe('Nova onboarding rules',()=>{
  it('covers electronic signature without impersonation',()=>{expect(topics.find(t=>t.id==='numerique')?.lessons.flatMap(l=>l.points).join(' ')).toContain('Ne jamais signer à la place d’un tiers');});
  it('finds telephone despite missing accents',()=>{expect(searchTopics('telephonique').map(t=>t.id)).toContain('telephone');});
  it('filters hard skills separately',()=>{expect(searchTopics('','Hard skills').length).toBe(7);expect(searchTopics('','Hard skills').every(t=>t.skill==='Hard skills')).toBe(true);});
+ it('introduces NOVA and its four poles',()=>{expect(topics.find(t=>t.id==='nova')?.lessons.flatMap(l=>l.points).join(' ')).toContain('Accueil, Zen, Event, Expert');});
  it('accepts a nonempty PDF',()=>expect(validateGuide({size:100,type:'application/pdf'})).toBeNull());
  it('rejects documents above 20 MB',()=>expect(validateGuide({size:20*1024*1024+1,type:'application/pdf'})).not.toBeNull());
  it('rejects executable files',()=>expect(validateGuide({size:100,type:'application/x-msdownload'})).not.toBeNull());
