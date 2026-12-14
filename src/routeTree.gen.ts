@@ -11,10 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as ChecklistRouteImport } from './routes/checklist'
-import { Route as ParcoursRouteImport } from './routes/parcours'
-import { Route as RessourcesRouteImport } from './routes/ressources'
+import { Route as AuthenticatedAdministrationRouteImport } from './routes/_authenticated/administration'
 import { Route as AuthenticatedApprenantsRouteImport } from './routes/_authenticated/apprenants'
+import { Route as AuthenticatedChecklistRouteImport } from './routes/_authenticated/checklist'
+import { Route as AuthenticatedParcoursRouteImport } from './routes/_authenticated/parcours'
+import { Route as AuthenticatedRessourcesRouteImport } from './routes/_authenticated/ressources'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -25,71 +26,90 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ChecklistRoute = ChecklistRouteImport.update({
-  id: '/checklist',
-  path: '/checklist',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParcoursRoute = ParcoursRouteImport.update({
-  id: '/parcours',
-  path: '/parcours',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RessourcesRoute = RessourcesRouteImport.update({
-  id: '/ressources',
-  path: '/ressources',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const AuthenticatedAdministrationRoute =
+  AuthenticatedAdministrationRouteImport.update({
+    id: '/administration',
+    path: '/administration',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedApprenantsRoute = AuthenticatedApprenantsRouteImport.update({
   id: '/apprenants',
   path: '/apprenants',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedChecklistRoute = AuthenticatedChecklistRouteImport.update({
+  id: '/checklist',
+  path: '/checklist',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedParcoursRoute = AuthenticatedParcoursRouteImport.update({
+  id: '/parcours',
+  path: '/parcours',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRessourcesRoute = AuthenticatedRessourcesRouteImport.update({
+  id: '/ressources',
+  path: '/ressources',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/checklist': typeof ChecklistRoute
-  '/parcours': typeof ParcoursRoute
-  '/ressources': typeof RessourcesRoute
+  '/administration': typeof AuthenticatedAdministrationRoute
   '/apprenants': typeof AuthenticatedApprenantsRoute
+  '/checklist': typeof AuthenticatedChecklistRoute
+  '/parcours': typeof AuthenticatedParcoursRoute
+  '/ressources': typeof AuthenticatedRessourcesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/checklist': typeof ChecklistRoute
-  '/parcours': typeof ParcoursRoute
-  '/ressources': typeof RessourcesRoute
+  '/administration': typeof AuthenticatedAdministrationRoute
   '/apprenants': typeof AuthenticatedApprenantsRoute
+  '/checklist': typeof AuthenticatedChecklistRoute
+  '/parcours': typeof AuthenticatedParcoursRoute
+  '/ressources': typeof AuthenticatedRessourcesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/checklist': typeof ChecklistRoute
-  '/parcours': typeof ParcoursRoute
-  '/ressources': typeof RessourcesRoute
+  '/_authenticated/administration': typeof AuthenticatedAdministrationRoute
   '/_authenticated/apprenants': typeof AuthenticatedApprenantsRoute
+  '/_authenticated/checklist': typeof AuthenticatedChecklistRoute
+  '/_authenticated/parcours': typeof AuthenticatedParcoursRoute
+  '/_authenticated/ressources': typeof AuthenticatedRessourcesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/checklist' | '/parcours' | '/ressources' | '/apprenants'
+  fullPaths:
+    | '/'
+    | '/administration'
+    | '/apprenants'
+    | '/checklist'
+    | '/parcours'
+    | '/ressources'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/checklist' | '/parcours' | '/ressources' | '/apprenants'
+  to:
+    | '/'
+    | '/administration'
+    | '/apprenants'
+    | '/checklist'
+    | '/parcours'
+    | '/ressources'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
-    | '/checklist'
-    | '/parcours'
-    | '/ressources'
+    | '/_authenticated/administration'
     | '/_authenticated/apprenants'
+    | '/_authenticated/checklist'
+    | '/_authenticated/parcours'
+    | '/_authenticated/ressources'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  ChecklistRoute: typeof ChecklistRoute
-  ParcoursRoute: typeof ParcoursRoute
-  RessourcesRoute: typeof RessourcesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -108,26 +128,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/checklist': {
-      id: '/checklist'
-      path: '/checklist'
-      fullPath: '/checklist'
-      preLoaderRoute: typeof ChecklistRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/parcours': {
-      id: '/parcours'
-      path: '/parcours'
-      fullPath: '/parcours'
-      preLoaderRoute: typeof ParcoursRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ressources': {
-      id: '/ressources'
-      path: '/ressources'
-      fullPath: '/ressources'
-      preLoaderRoute: typeof RessourcesRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/administration': {
+      id: '/_authenticated/administration'
+      path: '/administration'
+      fullPath: '/administration'
+      preLoaderRoute: typeof AuthenticatedAdministrationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/apprenants': {
       id: '/_authenticated/apprenants'
@@ -136,15 +142,44 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedApprenantsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/checklist': {
+      id: '/_authenticated/checklist'
+      path: '/checklist'
+      fullPath: '/checklist'
+      preLoaderRoute: typeof AuthenticatedChecklistRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/parcours': {
+      id: '/_authenticated/parcours'
+      path: '/parcours'
+      fullPath: '/parcours'
+      preLoaderRoute: typeof AuthenticatedParcoursRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ressources': {
+      id: '/_authenticated/ressources'
+      path: '/ressources'
+      fullPath: '/ressources'
+      preLoaderRoute: typeof AuthenticatedRessourcesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdministrationRoute: typeof AuthenticatedAdministrationRoute
   AuthenticatedApprenantsRoute: typeof AuthenticatedApprenantsRoute
+  AuthenticatedChecklistRoute: typeof AuthenticatedChecklistRoute
+  AuthenticatedParcoursRoute: typeof AuthenticatedParcoursRoute
+  AuthenticatedRessourcesRoute: typeof AuthenticatedRessourcesRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdministrationRoute: AuthenticatedAdministrationRoute,
   AuthenticatedApprenantsRoute: AuthenticatedApprenantsRoute,
+  AuthenticatedChecklistRoute: AuthenticatedChecklistRoute,
+  AuthenticatedParcoursRoute: AuthenticatedParcoursRoute,
+  AuthenticatedRessourcesRoute: AuthenticatedRessourcesRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -153,9 +188,6 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  ChecklistRoute: ChecklistRoute,
-  ParcoursRoute: ParcoursRoute,
-  RessourcesRoute: RessourcesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
