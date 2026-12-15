@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { UserPlus, ArrowRight, Check } from 'lucide-react';
+import { topics } from '@/lib/onboarding';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -60,7 +61,7 @@ function Apprenants() {
       <h1 className="page-title">Qui suit le parcours ?</h1>
       <p className="page-subtitle">Choisissez une personne pour retrouver et enregistrer sa progression.</p>
       <div className="mt-8 max-w-2xl space-y-3">
-        {learners.data?.map(learner => <Button key={learner.id} variant="outline" className="h-auto w-full justify-between px-5 py-4" onClick={() => void choose(learner.id, learner.completed)}><span className="flex items-center gap-3">{learnerId === learner.id && <Check className="text-success" />}{learner.name}</span><span className="flex items-center gap-3 text-xs text-muted-foreground">{learner.completed.length} / 12<ArrowRight /></span></Button>)}
+        {learners.data?.map(learner => <Button key={learner.id} variant="outline" className="h-auto w-full justify-between px-5 py-4" onClick={() => void choose(learner.id, learner.completed)}><span className="flex items-center gap-3">{learnerId === learner.id && <Check className="text-success" />}{learner.name}</span><span className="flex items-center gap-3 text-xs text-muted-foreground">{learner.completed.length} / {topics.length}<ArrowRight /></span></Button>)}
       </div>
       {learners.isError && <p role="alert" className="mt-4 text-destructive">Impossible de charger les apprenants.</p>}
       <form onSubmit={add} className="mt-8 flex max-w-lg flex-wrap gap-3">
