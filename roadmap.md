@@ -1,4 +1,5 @@
 # Nova Onboard
+- [ ] Ajouter la gestion du guide Nova Store par les super admins et sa consultation par les hôtesses autorisées.
 - [x] Reprendre les visuels Nova Pass et créer le favicon corail.
 - [x] Créer l'accueil, le parcours thématique, la recherche et les fiches métier.
 - [x] Préparer l'import et la consultation du guide Nova Store.

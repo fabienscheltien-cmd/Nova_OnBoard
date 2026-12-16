@@ -4,6 +4,7 @@ import {
   BLOCK_DURATION_MS,
   MAX_FAILURES,
   canManageContent,
+  canManageGuides,
   resolveStoreRole,
 } from "./store-access";
 
@@ -36,6 +37,12 @@ describe("Nova Store access rules", () => {
     expect(canManageContent("super_admin")).toBe(true);
     expect(canManageContent("accueil")).toBe(false);
     expect(canManageContent(null)).toBe(false);
+  });
+
+  it("allows guide management only to super admins", () => {
+    expect(canManageGuides("super_admin")).toBe(true);
+    expect(canManageGuides("accueil")).toBe(false);
+    expect(canManageGuides(null)).toBe(false);
   });
 
   it("blocks after five failures for fifteen minutes", () => {

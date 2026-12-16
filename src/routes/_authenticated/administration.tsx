@@ -1,13 +1,14 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { ArrowDown, ArrowUp, BookOpen, FilePenLine, Loader2, Plus, Trash2, Users } from 'lucide-react';
+import { ArrowDown, ArrowUp, BookOpen, FilePenLine, FolderOpen, Loader2, Plus, Trash2, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { supabase } from '@/integrations/supabase/client';
 import { topics } from '@/lib/onboarding';
+import { GuideLibrary } from '@/components/nova/guide-library';
 
 type Content = {
   id: string;
@@ -38,7 +39,7 @@ export const Route = createFileRoute('/_authenticated/administration')({
 
 function Administration() {
   const client = useQueryClient();
-  const [tab, setTab] = useState<'contenu' | 'suivi'>('contenu');
+  const [tab, setTab] = useState<'contenu' | 'suivi' | 'guides'>('contenu');
   const [draft, setDraft] = useState<Draft | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -116,6 +117,7 @@ function Administration() {
       <div className="segmented admin-tabs" aria-label="Sections de l’administration">
         <Button variant="ghost" className={tab === 'contenu' ? 'selected' : ''} aria-pressed={tab === 'contenu'} onClick={() => setTab('contenu')}><BookOpen />Contenus</Button>
         <Button variant="ghost" className={tab === 'suivi' ? 'selected' : ''} aria-pressed={tab === 'suivi'} onClick={() => setTab('suivi')}><Users />Suivi des apprenants</Button>
+        <Button variant="ghost" className={tab === 'guides' ? 'selected' : ''} aria-pressed={tab === 'guides'} onClick={() => setTab('guides')}><FolderOpen />Guides</Button>
       </div>
       {error && <p role="alert" className="mb-5 text-sm text-destructive">{error}</p>}
       {tab === 'contenu' ? (
@@ -140,7 +142,7 @@ function Administration() {
             </div>
           )}
         </section>
-      ) : (
+      ) : tab === 'suivi' ? (
         <section>
           <div className="admin-section-heading"><div><h2>Suivi des apprenants</h2><p>Progression enregistrée pour chaque personne.</p></div></div>
           {learners.isPending || profiles.isPending ? <div className="empty-state"><Loader2 className="animate-spin" /></div> : learners.isError || profiles.isError ? <div className="empty-state"><p>Impossible de charger le suivi.</p><Button variant="outline" onClick={() => { void learners.refetch(); void profiles.refetch(); }}>Réessayer</Button></div> : learners.data?.length === 0 ? <div className="empty-state"><Users size={36} /><h2>Aucun apprenant pour le moment</h2><p>Les progrès apparaîtront après le choix d’un apprenant.</p></div> : (
@@ -152,6 +154,11 @@ function Administration() {
               })}
             </div>
           )}
+        </section>
+      ) : (
+        <section>
+          <div className="admin-section-heading"><div><h2>Guide Nova Store</h2><p>Téléversez les versions officielles à partager dans les ressources des hôtesses autorisées.</p></div></div>
+          <GuideLibrary manage />
         </section>
       )}
       <Dialog open={!!draft} onOpenChange={open => { if (!open && !busy) setDraft(null); }}>

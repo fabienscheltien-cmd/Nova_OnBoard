@@ -18,3 +18,6 @@ export function resolveStoreRole(email: string, roles: string[], siteId: string 
 export function canManageContent(role: string | null) {
   return role === "super_admin";
 }
+export function canManageGuides(role: string | null) {
+  return role === "super_admin";
+}

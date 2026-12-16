@@ -1,0 +1,3 @@
+ALTER POLICY "Upload own Nova guides" ON storage.objects TO authenticated WITH CHECK (bucket_id = 'nova-guides' AND (storage.foldername(name))[1] = (select auth.uid())::text AND (select public.has_role((select auth.uid()), 'super_admin')));
+ALTER POLICY "Delete own Nova guides" ON storage.objects TO authenticated USING (bucket_id = 'nova-guides' AND (select public.has_role((select auth.uid()), 'super_admin')));
+CREATE POLICY "Admins update Nova guides" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'nova-guides' AND (select public.has_role((select auth.uid()), 'super_admin'))) WITH CHECK (bucket_id = 'nova-guides' AND (select public.has_role((select auth.uid()), 'super_admin')));
