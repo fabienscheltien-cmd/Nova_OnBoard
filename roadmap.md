@@ -13,3 +13,7 @@
 - [x] Ajouter le choix de l’apprenant et vérifier les accès accueil et super admin.
 - [x] Préserver le bouton d’ouverture depuis Nova Store — les fichiers historiques absents n’ont pas été recréés.
 - [ ] Créer le dépôt GitHub — connexion GitHub à autoriser dans Lovable par l’utilisateur.
+
+- [ ] Passer le fond, le logo et le favicon au bleu Nova, avec le visage en arrière-plan.
+- [ ] Retirer la section Ressources sans supprimer les guides existants.
+- [ ] Ouvrir chaque thème dans une page visuelle dédiée et vérifier sur mobile et bureau.
